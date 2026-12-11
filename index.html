@@ -8,89 +8,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#233a5e;--bg:light-dark(#f4f6fa,#0e1420);--card:light-dark(#fff,#172033);--ink:light-dark(#14213a,#e7ecf5);--mut:light-dark(#5b6880,#9aa7bd);--line:light-dark(#e1e6ef,#26314a);--accent:#f2a900}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--navy:#233a5e;--ink:#f3f6fb;--mut:#c3cde0;--glass:rgba(255,255,255,.09);--glass2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.22);--accent:#f2a900;--blur:blur(18px) saturate(160%)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{background:#14223b}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:radial-gradient(40vw 40vw at 8% 12%,#2f6fd6aa,transparent 70%),radial-gradient(35vw 35vw at 92% 18%,#f2a90080,transparent 70%),radial-gradient(45vw 45vw at 80% 85%,#0c8599aa,transparent 70%),radial-gradient(40vw 40vw at 10% 90%,#c2255c80,transparent 70%),linear-gradient(160deg,#1b2d4d,#233a5e 50%,#14223b);background-attachment:fixed}
 h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0}
 a{color:inherit}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 [hidden]{display:none!important}
+.g{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 8px 32px rgba(5,12,30,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo{background:#fff;border-radius:14px;padding:6px 12px;display:inline-flex}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:9;background:var(--navy);display:grid;place-items:center;padding:20px}
-#gate form{background:#fff;color:#14213a;border-radius:20px;padding:36px 32px;width:min(400px,100%);text-align:center;box-shadow:0 20px 60px #0005}
-#gate img{width:200px;max-width:70%}
+#gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px}
+#gate form{border-radius:24px;padding:36px 32px;width:min(400px,100%);text-align:center}
+#gate .logo img{width:180px;max-width:100%}
 #gate h2{font-size:22px;margin:18px 0 6px}
-#gate p{margin:0 0 20px;color:#5b6880;font-size:15px}
-#gate input{width:100%;padding:13px 14px;border:2px solid #d7dde8;border-radius:10px;font-size:16px;color:#14213a;background:#fff}
-#gate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;min-height:48px}
-#err{color:#c1121f;font-size:14px;min-height:20px;margin-top:10px}
+#gate p{margin:0 0 20px;color:var(--mut);font-size:15px}
+#gate input{width:100%;padding:13px 14px;border:1px solid var(--edge);border-radius:12px;font-size:16px;color:#fff;background:rgba(255,255,255,.1)}
+#gate input::placeholder{color:#c3cde0}
+#gate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#14213a;font-weight:700;cursor:pointer;min-height:48px}
+#err{color:#ffb3b8;font-size:14px;min-height:20px;margin-top:10px}
 
 /* header */
-.bar{background:#fff;border-bottom:1px solid #e1e6ef;position:sticky;top:0;z-index:5}
-.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
-.bar img{height:44px}
+.bar{position:sticky;top:12px;z-index:5;margin:12px auto 0;max-width:1240px;padding:0 20px}
+.bar .in{display:flex;align-items:center;gap:12px;min-height:64px;border-radius:18px;padding:0 10px}
+.bar img{height:36px}
 .bar .sp{flex:1}
-.bar a,.bar button{color:var(--navy);font-weight:600;font-size:15px;text-decoration:none;background:none;border:0;cursor:pointer;padding:10px 6px;min-height:44px}
+.bar a,.bar button{color:#fff;font-weight:600;font-size:15px;text-decoration:none;background:none;border:0;cursor:pointer;padding:10px 8px;min-height:44px}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;padding:52px 0 64px}
-.hero h1{font-size:clamp(32px,5vw,50px);max-width:760px}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:760px}
 .hero h1 b{color:var(--accent)}
-.hero p{max-width:620px;opacity:.85;margin:14px 0 26px;font-size:17px}
-.search{display:flex;background:#fff;border-radius:14px;padding:6px;max-width:680px;box-shadow:0 10px 30px #0003}
-.search input{flex:1;border:0;padding:12px 14px;font-size:16px;color:#14213a;background:transparent;outline:0}
-.search a{background:var(--accent);color:#14213a;font-weight:700;text-decoration:none;border-radius:10px;padding:0 22px;display:flex;align-items:center;min-height:48px}
+.hero p{max-width:620px;color:var(--mut);margin:14px 0 26px;font-size:17px}
+.search{display:flex;border-radius:16px;padding:6px;max-width:680px}
+.search input{flex:1;border:0;padding:12px 14px;font-size:16px;color:#fff;background:transparent;outline:0}
+.search input::placeholder{color:#c3cde0}
+.search a{background:var(--accent);color:#14213a;font-weight:700;text-decoration:none;border-radius:12px;padding:0 22px;display:flex;align-items:center;min-height:48px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px}
-.chips span{opacity:.7;padding:6px 0}
-.chips button{background:#ffffff1f;color:#fff;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chips span{color:var(--mut);padding:6px 0}
+.chips button{background:var(--glass);color:#fff;border:1px solid var(--edge);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 
 /* programs */
-.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin-top:-36px;position:relative}
-.prog{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:start;cursor:pointer;color:var(--ink);box-shadow:0 6px 20px #14213a14;display:grid;gap:4px;min-height:110px}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px}
+.prog{border-radius:18px;padding:18px;text-align:start;cursor:pointer;color:#fff;display:grid;gap:4px;min-height:110px}
 .prog i{width:36px;height:6px;border-radius:3px;background:var(--c)}
 .prog b{font:700 19px Montserrat,sans-serif;margin-top:8px}
 .prog small{color:var(--mut)}
-.prog[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.prog:hover{background:var(--glass2)}
+.prog[aria-pressed=true]{background:var(--glass2);border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 8px 32px rgba(5,12,30,.35)}
 
 /* subjects */
-main{padding:44px 0 56px}
+main{padding:40px 0 56px}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
 .head h2{font-size:30px}
 .head p{margin:6px 0 0;color:var(--mut)}
-.head a{color:var(--navy);font-weight:600}
-:root[data-theme=dark] .head a{color:#9cc0f5}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .head a{color:#9cc0f5}}
+.head a{color:var(--accent);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
-.sub{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.sub header{background:var(--c);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px}
-.sub header svg{width:40px;height:40px;flex:none}
+.sub{border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sub header{padding:18px 20px 8px;display:flex;align-items:center;gap:14px}
+.sub header svg{width:44px;height:44px;flex:none;padding:9px;border-radius:12px;background:var(--c);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 55%,transparent)}
 .sub h3{font-size:21px}
 .sub ul{list-style:none;margin:0;padding:10px;display:grid;gap:4px}
-.sub li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;min-height:46px;font-weight:500}
-.sub li a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
-.sub li svg{width:22px;height:22px;flex:none;color:var(--c)}
+.sub li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;min-height:46px;font-weight:500}
+.sub li a:hover{background:rgba(255,255,255,.12)}
+.sub li svg{width:22px;height:22px;flex:none;color:color-mix(in srgb,var(--c) 55%,#fff)}
 .sub li em{margin-inline-start:auto;font-style:normal;color:var(--mut)}
-.sub .all{margin:0 20px 18px;font-weight:600;color:var(--c);text-decoration:none}
+.sub .all{margin:0 20px 18px;font-weight:600;color:color-mix(in srgb,var(--c) 45%,#fff);text-decoration:none}
 
 /* guide */
-.guide{background:var(--card);border-top:1px solid var(--line);padding:44px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.guide{margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;border-radius:22px;padding:32px}
 .steps h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
 .steps h3 span{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#14213a;display:grid;place-items:center;font-size:15px;flex:none}
 .steps p{margin:0;color:var(--mut)}
-code{background:var(--bg);border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
-footer{background:var(--navy);color:#ffffffb3;font-size:14px;padding:22px 0}
+code{background:rgba(255,255,255,.12);border:1px solid var(--edge);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere;color:#fff}
+footer{color:var(--mut);font-size:14px;padding:8px 0 28px}
 footer a{color:#fff}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.g,.chips button{background:rgba(35,58,94,.92)}}
 </style>
 </head>
 <body>
 <div id="gate">
- <form id="lock">
-  <img src="logo.png" alt="iSTEM Academy">
+ <form id="lock" class="g">
+  <span class="logo"><img src="logo.png" alt="iSTEM Academy"></span>
   <h2>Staff Library</h2>
   <p>For iSTEM Academy teachers. Enter the staff password.</p>
   <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
@@ -100,8 +104,8 @@ footer a{color:#fff}
 </div>
 
 <div id="app" hidden>
-<div class="bar"><div class="wrap">
- <img src="logo.png" alt="iSTEM Academy">
+<div class="bar"><div class="in g">
+ <span class="logo"><img src="logo.png" alt="iSTEM Academy"></span>
  <div class="sp"></div>
  <a href="https://docs.google.com/document/d/1QFGZeEXoP50KIvDkchwrko5kLqMG1hieLHgl8XN0tSU/edit">Filing guide</a>
  <a href="https://drive.google.com/drive/folders/13DgsDzOuVdRs6jISoPAkoK784uN9fSAV">Templates</a>
@@ -111,7 +115,7 @@ footer a{color:#fff}
 <section class="hero"><div class="wrap">
  <h1>Every lesson resource, <b>one click away</b></h1>
  <p>Notes, worksheets, past papers and slides for every program we teach. Choose a program below or search a topic.</p>
- <div class="search"><input id="q" type="search" placeholder="Search a topic, e.g. Kinematics, Algebra, Bonding" aria-label="Search a topic"><a id="go" href="https://drive.google.com/drive/folders/1HqYsUmmSdob233pjGxk9wpE4M0YVV6yI">Search</a></div>
+ <div class="search g"><input id="q" type="search" placeholder="Search a topic, e.g. Kinematics, Algebra, Bonding" aria-label="Search a topic"><a id="go" href="https://drive.google.com/drive/folders/1HqYsUmmSdob233pjGxk9wpE4M0YVV6yI">Search</a></div>
  <div class="chips" id="chips"><span>Popular:</span></div>
 </div></section>
 
@@ -122,7 +126,7 @@ footer a{color:#fff}
  <div class="grid" id="grid"></div>
 </main>
 
-<section class="guide"><div class="wrap steps">
+<section class="guide wrap"><div class="steps g">
  <div><h3><span>1</span>Find</h3><p>Pick a program, then a subject card, then the type of material. The right Google Drive folder opens.</p></div>
  <div><h3><span>2</span>Add</h3><p>Drag your file into that folder. Name it <code>Program_Subject_Topic_Type_01</code>, e.g. <code>IB_Physics_Kinematics_Worksheet_01.pdf</code>.</p></div>
  <div><h3><span>3</span>Search</h3><p>Because every name carries its topic, typing a topic above finds it across all programs.</p></div>
@@ -181,12 +185,12 @@ $('lock').addEventListener('submit',async e=>{e.preventDefault();if(await sha($(
 $('out').addEventListener('click',()=>{store.set('istem-lib',null);$('pw').value='';$('err').textContent='';$('app').hidden=true;$('gate').hidden=false});
 
 // programs
-$('progs').innerHTML=P.map((p,i)=>`<button class="prog" type="button" data-i="${i}" style="--c:${p.c}"><i></i><b>${esc(p.n)}</b><small>${Object.keys(p.s).length>1?Object.keys(p.s).length+' subjects':'Competition maths'}</small></button>`).join('');
+$('progs').innerHTML=P.map((p,i)=>`<button class="prog g" type="button" data-i="${i}" style="--c:${p.c}"><i></i><b>${esc(p.n)}</b><small>${Object.keys(p.s).length>1?Object.keys(p.s).length+' subjects':'Competition maths'}</small></button>`).join('');
 function show(i){
  const p=P[i];
  for(const b of $('progs').children)b.setAttribute('aria-pressed',b.dataset.i==i);
  $('title').textContent=p.n;$('lead').textContent=p.d;$('whole').href=F+p.id;
- $('grid').innerHTML=Object.entries(p.s).map(([s,id])=>`<article class="sub" style="--c:${C[s]}"><header>${svg(IC[s],1.6)}<h3>${s}</h3></header><ul>${T.map(([t,d],k)=>`<li><a href="${F+id[k+1]}">${svg(d)}${esc(t)}<em aria-hidden="true">›</em></a></li>`).join('')}</ul><a class="all" href="${F+id[0]}">All ${s} files ›</a></article>`).join('');
+ $('grid').innerHTML=Object.entries(p.s).map(([s,id])=>`<article class="sub g" style="--c:${C[s]}"><header>${svg(IC[s],1.6)}<h3>${s}</h3></header><ul>${T.map(([t,d],k)=>`<li><a href="${F+id[k+1]}">${svg(d)}${esc(t)}<em aria-hidden="true">›</em></a></li>`).join('')}</ul><a class="all" href="${F+id[0]}">All ${s} files ›</a></article>`).join('');
 }
 $('progs').addEventListener('click',e=>{const b=e.target.closest('.prog');if(b){show(+b.dataset.i);history.replaceState(null,'','#'+slug(P[b.dataset.i].n))}});
 const find=()=>P.findIndex(p=>slug(p.n)===location.hash.slice(1));
