@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iSTEM Staff Library</title>
+<meta name="claude:search" content="A password-protected staff resource library for a tutoring academy, styled like an exam revision website. Teachers unlock it, pick a program (IGCSE, AS and A Level, IB, AP, Math Olympiad), then a subject and a material type, and jump to the matching Google Drive folder. A search box looks up topics across the shared Drive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#233a5e;--bg:light-dark(#f4f6fa,#0e1420);--card:light-dark(#fff,#172033);--ink:light-dark(#14213a,#e7ecf5);--mut:light-dark(#5b6880,#9aa7bd);--line:light-dark(#e1e6ef,#26314a);--accent:#f2a900}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:9;background:var(--navy);display:grid;place-items:center;padding:20px}
+#gate form{background:#fff;color:#14213a;border-radius:20px;padding:36px 32px;width:min(400px,100%);text-align:center;box-shadow:0 20px 60px #0005}
+#gate img{width:200px;max-width:70%}
+#gate h2{font-size:22px;margin:18px 0 6px}
+#gate p{margin:0 0 20px;color:#5b6880;font-size:15px}
+#gate input{width:100%;padding:13px 14px;border:2px solid #d7dde8;border-radius:10px;font-size:16px;color:#14213a;background:#fff}
+#gate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;min-height:48px}
+#err{color:#c1121f;font-size:14px;min-height:20px;margin-top:10px}
+
+/* header */
+.bar{background:#fff;border-bottom:1px solid #e1e6ef;position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.bar img{height:44px}
+.bar .sp{flex:1}
+.bar a,.bar button{color:var(--navy);font-weight:600;font-size:15px;text-decoration:none;background:none;border:0;cursor:pointer;padding:10px 6px;min-height:44px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:52px 0 64px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:760px}
+.hero h1 b{color:var(--accent)}
+.hero p{max-width:620px;opacity:.85;margin:14px 0 26px;font-size:17px}
+.search{display:flex;background:#fff;border-radius:14px;padding:6px;max-width:680px;box-shadow:0 10px 30px #0003}
+.search input{flex:1;border:0;padding:12px 14px;font-size:16px;color:#14213a;background:transparent;outline:0}
+.search a{background:var(--accent);color:#14213a;font-weight:700;text-decoration:none;border-radius:10px;padding:0 22px;display:flex;align-items:center;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:14px}
+.chips span{opacity:.7;padding:6px 0}
+.chips button{background:#ffffff1f;color:#fff;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}
+
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin-top:-36px;position:relative}
+.prog{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:start;cursor:pointer;color:var(--ink);box-shadow:0 6px 20px #14213a14;display:grid;gap:4px;min-height:110px}
+.prog i{width:36px;height:6px;border-radius:3px;background:var(--c)}
+.prog b{font:700 19px Montserrat,sans-serif;margin-top:8px}
+.prog small{color:var(--mut)}
+.prog[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+
+/* subjects */
+main{padding:44px 0 56px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head h2{font-size:30px}
+.head p{margin:6px 0 0;color:var(--mut)}
+.head a{color:var(--navy);font-weight:600}
+:root[data-theme=dark] .head a{color:#9cc0f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .head a{color:#9cc0f5}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.sub header{background:var(--c);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.sub header svg{width:40px;height:40px;flex:none}
+.sub h3{font-size:21px}
+.sub ul{list-style:none;margin:0;padding:10px;display:grid;gap:4px}
+.sub li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;min-height:46px;font-weight:500}
+.sub li a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.sub li svg{width:22px;height:22px;flex:none;color:var(--c)}
+.sub li em{margin-inline-start:auto;font-style:normal;color:var(--mut)}
+.sub .all{margin:0 20px 18px;font-weight:600;color:var(--c);text-decoration:none}
+
+/* guide */
+.guide{background:var(--card);border-top:1px solid var(--line);padding:44px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.steps h3{font-size:19px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.steps h3 span{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#14213a;display:grid;place-items:center;font-size:15px;flex:none}
+.steps p{margin:0;color:var(--mut)}
+code{background:var(--bg);border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+footer{background:var(--navy);color:#ffffffb3;font-size:14px;padding:22px 0}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div id="gate">
+ <form id="lock">
+  <img src="logo.png" alt="iSTEM Academy">
+  <h2>Staff Library</h2>
+  <p>For iSTEM Academy teachers. Enter the staff password.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+  <button>Enter library</button>
+  <div id="err" role="alert"></div>
+ </form>
+</div>
+
+<div id="app" hidden>
+<div class="bar"><div class="wrap">
+ <img src="logo.png" alt="iSTEM Academy">
+ <div class="sp"></div>
+ <a href="https://docs.google.com/document/d/1QFGZeEXoP50KIvDkchwrko5kLqMG1hieLHgl8XN0tSU/edit">Filing guide</a>
+ <a href="https://drive.google.com/drive/folders/13DgsDzOuVdRs6jISoPAkoK784uN9fSAV">Templates</a>
+ <button id="out" type="button">Lock</button>
+</div></div>
+
+<section class="hero"><div class="wrap">
+ <h1>Every lesson resource, <b>one click away</b></h1>
+ <p>Notes, worksheets, past papers and slides for every program we teach. Choose a program below or search a topic.</p>
+ <div class="search"><input id="q" type="search" placeholder="Search a topic, e.g. Kinematics, Algebra, Bonding" aria-label="Search a topic"><a id="go" href="https://drive.google.com/drive/folders/1HqYsUmmSdob233pjGxk9wpE4M0YVV6yI">Search</a></div>
+ <div class="chips" id="chips"><span>Popular:</span></div>
+</div></section>
+
+<div class="wrap"><div class="progs" id="progs"></div></div>
+
+<main class="wrap">
+ <div class="head"><div><h2 id="title"></h2><p id="lead"></p></div><a id="whole" href="#">Open whole folder ›</a></div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<section class="guide"><div class="wrap steps">
+ <div><h3><span>1</span>Find</h3><p>Pick a program, then a subject card, then the type of material. The right Google Drive folder opens.</p></div>
+ <div><h3><span>2</span>Add</h3><p>Drag your file into that folder. Name it <code>Program_Subject_Topic_Type_01</code>, e.g. <code>IB_Physics_Kinematics_Worksheet_01.pdf</code>.</p></div>
+ <div><h3><span>3</span>Search</h3><p>Because every name carries its topic, typing a topic above finds it across all programs.</p></div>
+</div></section>
+<footer><div class="wrap">iSTEM Academy staff only · Files live in the shared Google Drive folder <a href="https://drive.google.com/drive/folders/1HqYsUmmSdob233pjGxk9wpE4M0YVV6yI">Teaching Materials</a>.</div></footer>
+</div>
+
+<script>
+{
+// shortcut: password check runs in the browser, so it only keeps casual visitors out; the files are protected by Drive sharing.
+const HASH='d9aa7c375dc5ea754b498b3fadde71de7c3a08cc5e1b5e3fded685221a05444f';
+const F='https://drive.google.com/drive/folders/';
+const T=[['Notes','M6 4h9l4 4v12H6zM14 4v5h5M9 13h7M9 17h5'],['Worksheets','M5 4h14v16H5zM8 9h8M8 13h8M8 17h4'],['Past Papers & Mark Schemes','M7 3h10v18H7zM10 8l1.5 1.5L14 7M10 14h4'],['Slides & Videos','M3 5h18v12H3zM10 8.5v5l4-2.5zM8 21h8']];
+const IC={Math:'M5 12h14M12 5v14M6 6l3 3M6 9l3-3',Physics:'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 12c0-3 3.6-5 8-5s8 2 8 5-3.6 5-8 5-8-2-8-5',Chemistry:'M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3M7 15h10',Biology:'M7 4c0 4 10 4 10 8s-10 4-10 8M17 4c0 4-10 4-10 8s10 4 10 8M8 8h8M8 16h8','Computer Science':'M3 5h18v11H3zM8 20h8M9 9l-2 2 2 2M15 9l2 2-2 2','Math Olympiad':'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8'};
+const C={Math:'#1f6feb',Physics:'#e8590c',Chemistry:'#0c8599',Biology:'#2b8a3e','Computer Science':'#c2255c','Math Olympiad':'#b8860b'};
+// ids per subject: [subject folder, notes, worksheets, past papers, slides]
+const P=[
+ {n:'IGCSE',c:'#1f6feb',d:'Cambridge and Edexcel IGCSE, ages 14 to 16.',id:'1FGyNDZXfFN9kPc4Ne-SQYY_d47t7q7Kz',s:{
+  Math:['10kU44UkHoueDBVKlsrB5VaC1-06ugg18','1lVVI57xvIbGDARzTo1Gb_qHlXhu3pZKb','1WBEWG0dwdzTqvNuogZ7Ykfpy3f_1Y2js','1QIpUfI21XrmdN2hsyHHVW-ZUyer27m0I','1HzwOMcyzVsJN7RcWX-CDse7Loy061Brs'],
+  Physics:['1kTMiiCXvANedjO6VpxMQ2QeNi9WajCLF','1_PYhce_PurnUlH1u_MnS69Ktqox5O6rj','17FAVcZUAc555KUmHckoxvX7Es2mVwNIs','1Z5HiN00ROO4OJaMLWHqrOvOUzGBTDQFu','1n2R8YcYKF5uPc9NX2r-enwacgaYLkJi_'],
+  Chemistry:['1LZsmdXLx7OC1JmRCVAOnRLnlvPU6T0YD','1BxAEow9Xj2Y3dFmUQ7jHrtq6d55ocBAS','1yatdau4xf_OG-xrhwLmVq_DPq40Afj5y','1fzEE3g4xKRXuH5Jd-VN7TwIEpU7NClZV','1YP7yiXfy2DWsRkyU2FDrFyr_nYWyeLKc'],
+  Biology:['1NPAWQG8N4PVLHxzFclyXl8iDWD0EGKc2','1gakzjGzYK516HvaGDlxLKuF1vZR5tIJf','13D2fcyiC_-4SEzOVVkxm2I3MkPITkopO','1pgJS1juepHU-JIb0ps13Qde_lIKqWc-w','1a4BUFIlkgd1YYOXzZdOT7S9GEWQYmeyC'],
+  'Computer Science':['1HH7kRSc6ZVpf4xNCkDtTeig87HZQFOem','1izs0rw-fVZAeGRCrUq8HG17IJ9bTdPG6','1uMtOyrTjKh7JIWkRBlH1dz2G5der81np','1cCriNUMYzPz-hSCq4nHrpzj3r-5Ht5rC','1vVU6nTJ4cyOgKUyCtHYULowu8mnv5ToD']}},
+ {n:'AS & A Level',c:'#0c8599',d:'Cambridge and Edexcel AS and A Level, ages 16 to 18.',id:'1ZMDGkIODzdnDhMOF2z1iIxH5zQsbsbdn',s:{
+  Math:['1yzKWRxzO8P-6o8N3ycOf8-6DB1d1MJdL','1exTrCg9rsCXPvj6J9y0vQAXoiL4tO66x','1F5JFYBrZlQDqetMqZV0mVPs64P5-6Puk','1cEPMecWDMQp6nd-dgE-aVdm1PM7oc5Wr','1BULkS2KhNyCqd2W9xX-3ubwFywWIhZEk'],
+  Physics:['1X-y1o-TVhVdfWhQDcW_Z57pfI3Sy2Mi6','1aw0SeZ5AuJk2-y6k27HjqvdX6_HUfNq2','1LqaOQLDsxO6RCUrJ50ZN3VTjjOcIuoi4','1H52dxdSeAxhCrtGLexGV7x4hbrUop3gC','1SKEh6VtziE7Hppqc_0aXyeY_uVaI5Dtw'],
+  Chemistry:['1tMviregGP3lZIkYZiXI3fVF_ZDP78l2l','1L7Y3aivEJCyIjfU7Z3hhWeu6oXrtVb1J','17NaphVnXTahLMYP4tpAJ8fpXx_XkUe63','1DTAXGeye_m3z285iq21Yvw8EhkPsOtYJ','19ve94VMa8_IpCNGZgqDv9eUVb_-EBnUx'],
+  Biology:['1WkPcwXubA71m94nmbqR4jDGuIWbVKmaU','11bN6F_Ajuu6xNkSmU6LNgBz-Ha1g1MWi','13wCq4jL71J3fczQGgahfkMCuc3pyZDef','1fDKfyHpDsBVWroNv2i85iUmGrwtAszEl','1H0R3PFliS4iGw3SzwQaZ6WXlkslzLsBa'],
+  'Computer Science':['117Lp5AlnrGINjKmZL3ocqs42ahAphCBO','1ww9XctQNAVqDwr7cTyydAVhk7KD2C4k5','1w0YlwcqYpX5CRabSThZwD8e8F_FJWtzW','1da-VeyCAdRtYccaWCE-mR8O5yABhQNY8','1S88azRITnCcIkckLha7UpRXLZgTLafgR']}},
+ {n:'IB',c:'#e8590c',d:'International Baccalaureate Diploma, SL and HL.',id:'13LsSkkthOmMUfh8OFeeuvGZgRiYJarkZ',s:{
+  Math:['1BuyvVeQhl_sd1sp-uCrgJPCTP-zyB0At','1w7tP4cAVB4zdH2ozZMXjAYncP6frlM9N','1_dTlYvXfSztfN4RvcJGCsmkdK0-MeHHv','14L9BU7j7R2tsR1ikO4IYxK30mTConpSD','1JInmThiLdFBnuLIYzMQcBnsh9LxAqR0O'],
+  Physics:['1CbZgwAb4gxLYSxoAFOgIUTOrF1S3t0NL','1qKa3YlpaD70NeUTYIa9T9GLw2mRMFCKS','15OVdL45Cpn5hUAw5iujNnVCec82BJkno','18CwkQl6RKdF3B-bWXzBsZef41kBHH699','1m3msl1MnN_LoBioFd4OmY0Ox7BMRKETL'],
+  Chemistry:['1WiS4jCF1leUnYpXznMoMCq9sRwPAoadh','1XqUponrKf9rmXc7oTVnuZk2q_fRBlGcO','17ZUOD6tXUmiAgIGx6FuVoTgnM5KppcVz','1W9pyN1SgYTzJBKaYRZcCPi1sVxmOeBMW','1RWv0wDanBCDCCguKO1CAnWCv65FTyv1o'],
+  Biology:['1h4tqFnJ4nyEHSlraf6kJyK5yYvx14E8C','1q2KKGN_xwO7xQHMGywdjFvZJFY0kIIZj','1lkhq773MUppT0yGQWYLDmSrKEyM1-9PL','1MgLmVsNjeR6xA6PwZQ8XYAizknHTeZMP','1-CpJK5dco7fVnbVeerR4zcV8eAjMzuqd'],
+  'Computer Science':['1N9mIitNBU6y7IKAeur9pxPLOPhUJpjCM','1UgXv4gdkEGCZV-0CWBLfxfnUzg3pyLG6','1MIiPxd1RXTal9zVi8Oz0iVv4I4F38w-Q','1GfqiCZxU5wfXr37S0A10xn3R6SIZHnMo','1e7DvWAGOrSBjQXtlsd8-gYYnMqWDG1WK']}},
+ {n:'AP',c:'#c2255c',d:'College Board Advanced Placement courses.',id:'1ClwM9UmlFOSJan6HBj26nmHGiz3IHcrN',s:{
+  Math:['1QAiF4l8AxJEahajJkVuK8Zbrr7srEPqj','1xPgQY8B3zItU0hl1sCWBk9bW1xTp17YU','1CqTJvOhrRPihFab74oDI-y-e0afIobvX','15eldFsIrhnKS-uC7JIeOi548ub7v45tw','1hz2uAQY7b9xhn96A9HkQ6zc7pxJY_QTT'],
+  Physics:['15jUlDazVTuTzeOvpW01lsyreIq-qYN6h','1tPjZdNf51SooQ2-1ul3FO1fPS5wPtSHM','19DLKcXwyGDAAnkX3rfpQsgziPKmi-GuZ','1uhbaATGU5rUxWs2pB-9KJEU2Dxqhh_W4','1iqprBIaMJeHFFuBlQYHCtAxdxpJOpl5f'],
+  Chemistry:['1KFK8GjDPiphrdUjanfXSduHp0RqjWlCW','1tLcF_3pB6LSngrUKZMQMcit-ci_zwsi2','19XKDYd8-YebuOX-8sOSkmvURd4bfM0Hx','1kpxf7pPxdX79KXZDBHoWbNxIQTlqYwDa','1_OzcgcEM3w7gx7x0Qne1g3gAH518nWyO'],
+  Biology:['1_KSmJ-r_RJW0QLrvYL5e2wWIED7185Tt','12-_PDxOMl_qqSE-xK8aicB605kkawXA5','1H2O3_A7LS8dBduF1jSQt_w-lSoOJfJZA','14AjZPbHb5wQi-DUk5qGH3CRkxN4h2dac','1iw0Kx8HMCilqOuBIhUFLYw9g06MG4Fh7'],
+  'Computer Science':['1-txwYw2HyvKZduisdoNRnSXpGQEQFKiO','1kUxwgzlDOtStS7nRjEgVy3LMXkC1i9FR','1NgY86LFVXyHG2ML2tA7-bR5maXc2O2CL','1dbcPBvr20wN7Wmp9gdSJip1IJ8MRFrC_','1qfQZescthEe6-V0E5icNgPzZRI1LIYxs']}},
+ {n:'Math Olympiad',c:'#b8860b',d:'Competition training: number theory, algebra, geometry, combinatorics.',id:'111UYGbifCllFJEVnxkQJS2y-fNlm1ALj',s:{
+  'Math Olympiad':['111UYGbifCllFJEVnxkQJS2y-fNlm1ALj','1_TEvux4uQkx4qOZ_9Uv7FWpvi3yQ5E3g','16hezecQyKIq4ycqbWXpNbogA-stDBwEN','1t3p2B6ygyyOyb1RfrKc85_BYMP_TDXju','1fiHR-x21BTYFsWzKjbXFpBqz2cOrafRJ']}}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;');
+const svg=(d,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+
+// gate
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const open=()=>{$('gate').hidden=true;$('app').hidden=false};
+if(store.get('istem-lib')===HASH)open();
+$('lock').addEventListener('submit',async e=>{e.preventDefault();if(await sha($('pw').value)===HASH){store.set('istem-lib',HASH);open()}else{$('err').textContent='Wrong password. Ask Philip for the staff password.';$('pw').select()}});
+$('out').addEventListener('click',()=>{store.set('istem-lib',null);$('pw').value='';$('err').textContent='';$('app').hidden=true;$('gate').hidden=false});
+
+// programs
+$('progs').innerHTML=P.map((p,i)=>`<button class="prog" type="button" data-i="${i}" style="--c:${p.c}"><i></i><b>${esc(p.n)}</b><small>${Object.keys(p.s).length>1?Object.keys(p.s).length+' subjects':'Competition maths'}</small></button>`).join('');
+function show(i){
+ const p=P[i];
+ for(const b of $('progs').children)b.setAttribute('aria-pressed',b.dataset.i==i);
+ $('title').textContent=p.n;$('lead').textContent=p.d;$('whole').href=F+p.id;
+ $('grid').innerHTML=Object.entries(p.s).map(([s,id])=>`<article class="sub" style="--c:${C[s]}"><header>${svg(IC[s],1.6)}<h3>${s}</h3></header><ul>${T.map(([t,d],k)=>`<li><a href="${F+id[k+1]}">${svg(d)}${esc(t)}<em aria-hidden="true">›</em></a></li>`).join('')}</ul><a class="all" href="${F+id[0]}">All ${s} files ›</a></article>`).join('');
+}
+$('progs').addEventListener('click',e=>{const b=e.target.closest('.prog');if(b){show(+b.dataset.i);history.replaceState(null,'','#'+slug(P[b.dataset.i].n))}});
+const find=()=>P.findIndex(p=>slug(p.n)===location.hash.slice(1));
+show(Math.max(find(),0));
+addEventListener('hashchange',()=>{const j=find();if(j>=0)show(j)});
+
+// search
+const go=$('go'),q=$('q');
+const setQ=v=>{v=v.trim();go.href=v?'https://drive.google.com/drive/search?q='+encodeURIComponent(v):F+'1HqYsUmmSdob233pjGxk9wpE4M0YVV6yI'};
+q.addEventListener('input',()=>setQ(q.value));
+q.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});
+$('chips').insertAdjacentHTML('beforeend',['Algebra','Kinematics','Bonding','Cells','Calculus','Past paper'].map(t=>`<button type="button">${t}</button>`).join(''));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;setQ(q.value);q.focus()}});
+}
+</script>
+</body>
+</html>
