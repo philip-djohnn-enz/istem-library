@@ -87,6 +87,13 @@ main{padding:40px 0 56px}
 .steps p{margin:0;color:var(--mut)}
 code{background:rgba(255,255,255,.12);border:1px solid var(--edge);padding:2px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere;color:#fff}
 footer{color:var(--mut);font-size:14px;padding:8px 0 28px}
+.xh{font-size:24px;margin:36px 0 16px}
+.xs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.xs a{border-radius:16px;padding:18px 20px;text-decoration:none;display:grid;gap:6px;border-top:4px solid #b8860b}
+.xs a:first-child{border-top-color:var(--accent);background:rgba(242,169,0,.16)}
+.xs a:hover{background:var(--glass2)}
+.xs b{font:700 18px Montserrat,sans-serif}
+.xs span{color:var(--mut);font-size:15px}
 footer a{color:#fff}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.g,.chips button{background:rgba(35,58,94,.92)}}
 </style>
@@ -124,6 +131,7 @@ footer a{color:#fff}
 <main class="wrap">
  <div class="head"><div><h2 id="title"></h2><p id="lead"></p></div><a id="whole" href="#">Open whole folder ›</a></div>
  <div class="grid" id="grid"></div>
+ <section id="extra" hidden><h2 class="xh">Competition papers</h2><div class="xs" id="xs"></div></section>
 </main>
 
 <section class="guide wrap"><div class="steps g">
@@ -169,7 +177,17 @@ const P=[
   Biology:['1_KSmJ-r_RJW0QLrvYL5e2wWIED7185Tt','12-_PDxOMl_qqSE-xK8aicB605kkawXA5','1H2O3_A7LS8dBduF1jSQt_w-lSoOJfJZA','14AjZPbHb5wQi-DUk5qGH3CRkxN4h2dac','1iw0Kx8HMCilqOuBIhUFLYw9g06MG4Fh7'],
   'Computer Science':['1-txwYw2HyvKZduisdoNRnSXpGQEQFKiO','1kUxwgzlDOtStS7nRjEgVy3LMXkC1i9FR','1NgY86LFVXyHG2ML2tA7-bR5maXc2O2CL','1dbcPBvr20wN7Wmp9gdSJip1IJ8MRFrC_','1qfQZescthEe6-V0E5icNgPzZRI1LIYxs']}},
  {n:'Math Olympiad',c:'#b8860b',d:'Competition training: number theory, algebra, geometry, combinatorics.',id:'111UYGbifCllFJEVnxkQJS2y-fNlm1ALj',s:{
-  'Math Olympiad':['111UYGbifCllFJEVnxkQJS2y-fNlm1ALj','1_TEvux4uQkx4qOZ_9Uv7FWpvi3yQ5E3g','16hezecQyKIq4ycqbWXpNbogA-stDBwEN','1t3p2B6ygyyOyb1RfrKc85_BYMP_TDXju','1fiHR-x21BTYFsWzKjbXFpBqz2cOrafRJ']}}
+  'Math Olympiad':['111UYGbifCllFJEVnxkQJS2y-fNlm1ALj','1_TEvux4uQkx4qOZ_9Uv7FWpvi3yQ5E3g','16hezecQyKIq4ycqbWXpNbogA-stDBwEN','1t3p2B6ygyyOyb1RfrKc85_BYMP_TDXju','1fiHR-x21BTYFsWzKjbXFpBqz2cOrafRJ']},
+  // extra competition collections: [title, note, url]
+  x:[
+   ['Teaching Resources Guide','Start here: every olympiad we teach, where its papers are, what to buy.','https://docs.google.com/document/d/14HeoaRJbSMB32IrvDI8gCcouw1T6uckJhcGjAm7_65Q/edit'],
+   ['Math Kangaroo','Sample papers 2006 to 2026, all levels.',F+'1axav5b93BqWoNg33BRnYgds1wYD5HTdk'],
+   ['IMO','Past papers and shortlists with full solutions, for the Cambodia national track.',F+'1VHne7ZBWapj0tDcD7zM_CVuepqlDaysv'],
+   ['SASMO','Practice papers by year.',F+'1TDHzZMcSIJ7imHUDQqZIjRGswP2IEDDD'],
+   ['SMGF','Practice papers.',F+'1ScF86gRP1Z0ruRWfwNf2at9wgGaxVyHH'],
+   ['Bebras','Computational thinking: practice papers and solution guides 2014 to 2024.',F+'1rppYpsM1MQF-EhjxqmHdnUyix4vUiLJ-'],
+   ['AMC (AoPS Wiki)','Free AMC 8, 10 and 12 problems with worked solutions.','https://artofproblemsolving.com/wiki/index.php/AMC_Problems_and_Solutions']
+  ]}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,'&amp;');
@@ -191,6 +209,8 @@ function show(i){
  for(const b of $('progs').children)b.setAttribute('aria-pressed',b.dataset.i==i);
  $('title').textContent=p.n;$('lead').textContent=p.d;$('whole').href=F+p.id;
  $('grid').innerHTML=Object.entries(p.s).map(([s,id])=>`<article class="sub g" style="--c:${C[s]}"><header>${svg(IC[s],1.6)}<h3>${s}</h3></header><ul>${T.map(([t,d],k)=>`<li><a href="${F+id[k+1]}">${svg(d)}${esc(t)}<em aria-hidden="true">›</em></a></li>`).join('')}</ul><a class="all" href="${F+id[0]}">All ${s} files ›</a></article>`).join('');
+ $('extra').hidden=!p.x;
+ $('xs').innerHTML=(p.x||[]).map(([t,n,u])=>`<a class="g" href="${u}"><b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('');
 }
 $('progs').addEventListener('click',e=>{const b=e.target.closest('.prog');if(b){show(+b.dataset.i);history.replaceState(null,'','#'+slug(P[b.dataset.i].n))}});
 const find=()=>P.findIndex(p=>slug(p.n)===location.hash.slice(1));
